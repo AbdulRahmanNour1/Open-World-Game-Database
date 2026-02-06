@@ -1,0 +1,110 @@
+select name from
+characters
+where gender ='male';
+
+select name from characters
+where level = 55;
+ 
+select name,country
+from account
+where country='Egypt';
+
+select name
+from account
+where name like 'A%';
+
+select count(character_id)
+from characters
+where race ='human';
+
+select a.name, c.name, c.level
+from  characters  a inner  join acount a  on accountid =c.id
+where level between 1 and 10;
+
+select c.name ,sum(coins)
+from characters c,inventory i
+where c.character_id =i.character_id
+group by c.name
+order by 2 ASC;
+
+select name,level from
+characters
+where level = (select max(level) from characters) ;
+
+select c.name
+from characters c,characters_has_quests h,quests q
+where q.quest_id=h.quests_quest_id and c.character_id=h.characters_character_id ;
+
+select name,health
+from enemies e
+group by  e. name
+having health>( select avg(health)from enemies) 
+order by health asc;
+
+select name,price
+from market;
+
+select name
+from market
+where quantity>0;
+
+select skill_name,req_lvl
+from skills;
+
+select characters.name , inventory.coins
+from characters , inventory
+where characters.character_id=inventory.character_id
+group by characters.name
+having coins > 100;
+
+select c.name,c.level,s.strength,s.agility,s.intelligence,s.health
+from characters c,stats s
+where c.character_id=s.character_id ;
+
+select c.name,c.level,s.skill_name
+from characters c natural join skills s 
+group by c.name
+order by 2 desc; 
+
+select name from equipments
+where accquired=1;
+
+select quantiy q
+from equipments e, equipments_has_inventory h, inventory i , characters c
+where e.eq_id=h.equipments_eq_id and i.inventory_id=h.inventory.inventory_id and c.characters_id=i.characters_id
+
+DELETE FROM inventory
+WHERE characters.character_id = inventory.character_id
+AND item_id = @item_id
+AND quantity <= 0;
+
+SELECT name,strength
+FROM characters natural join stats s
+WHERE  strength =(select
+min(strength) from stats s);
+
+SELECT name,strength
+FROM characters c natural join stats 
+WHERE strength =(select
+max(strength) from stats s);
+
+UPDATE inventory,characters
+SET inventory.coins = inventory.coins + 1
+WHERE characters.character_id = inventory.character_id;
+
+UPDATE equipments_has_inventory,inventory,equipments
+SET equipments_has_inventory.quantity = equipments_has_inventory.quantity - 1
+where inventory.inventory_id=equipments_has_inventory.inventory_inventory_id and equipments.eq_id=equipments_has_inventory.equipments_eq_id;
+
+select quest_name,exp_reward,coins_reward
+from quests
+group by quest_name
+order by 2 ASC;
+
+select e.name,e.level,e.health,e.damage
+from enemies e, locations l
+where l.location_id=e.locations_location_id;
+
+select name , quantity 
+from  equipments right join equipments_has_inventory
+on eq_id =  equipments_eq_id ;
